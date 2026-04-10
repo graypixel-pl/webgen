@@ -1,15 +1,22 @@
+import sys
 from copy_static import copy_static
 from generate_page import generate_pages_recursive
 
 
 def main():
-    copy_static("static", "public")
+    basepath = "/"
+    if len(sys.argv) > 1:
+        basepath = sys.argv[1]
+
+    copy_static("static", "docs")
 
     generate_pages_recursive(
         "content",
         "template.html",
-        "public",
+        "docs",
+        basepath,
     )
+
 
 if __name__ == "__main__":
     main()
